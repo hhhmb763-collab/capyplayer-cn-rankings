@@ -10,7 +10,7 @@ var WidgetMetadata = {
   title: "国内平台影视排行榜",
   description: "腾讯视频、爱奇艺、优酷、芒果TV、哔哩哔哩、豆瓣各类型热播榜，含全平台聚合榜",
   author: "奶龙",
-  version: "1.1.0",
+  version: "1.1.1",
   globalParams: [
     {
       name: "tmdbMatch",
