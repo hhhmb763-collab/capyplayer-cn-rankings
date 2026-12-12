@@ -2,7 +2,7 @@
 // 平台：腾讯视频 / 爱奇艺 / 优酷 / 芒果TV / 哔哩哔哩 / 豆瓣，另有全平台聚合榜。
 // 数据来自各平台公开的热播/热度排序接口（免登录），条目会尝试匹配 TMDB，
 // 匹配成功后点击进入 TMDB 详情（可配合资源聚合组件找播放源），
-// 未匹配的条目保留平台海报与简介，点击沿用列表信息（loadDetail 返回 []）。
+// 未匹配的条目保留平台海报与简介，点击由 loadDetail 还原列表信息展示详情。
 // 说明：本组件只做榜单展示，不提供任何平台的播放直链。
 
 var WidgetMetadata = {
@@ -10,7 +10,7 @@ var WidgetMetadata = {
   title: "国内平台影视排行榜",
   description: "腾讯视频、爱奇艺、优酷、芒果TV、哔哩哔哩、豆瓣各类型热播榜，含全平台聚合榜",
   author: "奶龙",
-  version: "1.0.0",
+  version: "1.0.1",
   globalParams: [
     {
       name: "tmdbMatch",
@@ -369,6 +369,26 @@ async function httpGetJson(url, headers, params) {
 }
 
 // 内部统一条目 -> 最终 MediaItem（含 TMDB 匹配）
+// 把条目信息编码进 link，loadDetail 时还原为详情对象
+// （部分版本 App 不接受 loadDetail 返回空数组）
+function detailLinkOf(item, platformLink) {
+  var payload = {
+    id: item.id,
+    title: item.title,
+    mediaType: item.mediaType,
+    posterUrl: item.posterUrl || "",
+    backdropUrl: item.backdropUrl || "",
+    description: item.description || "",
+    rating: item.rating,
+    year: item.year,
+    releaseDate: item.releaseDate,
+    link: platformLink || ""
+  };
+  var base = platformLink || "https://example.invalid/detail";
+  var sep = base.indexOf("#") >= 0 ? "&" : "#";
+  return base + sep + "capy=" + encodeURIComponent(JSON.stringify(payload));
+}
+
 async function finalize(items, params) {
   var seen = {};
   var list = [];
@@ -419,10 +439,10 @@ async function finalize(items, params) {
         item.type = "douban";
         item.id = String(it.doubanId);
         item.doubanId = String(it.doubanId);
-        item.link = it.link || "";
+        item.link = detailLinkOf(item, it.link || "");
       } else {
         item.type = "link";
-        item.link = it.link || "";
+        item.link = detailLinkOf(item, it.link || "");
       }
       return item;
     });
@@ -665,7 +685,7 @@ async function fetchIqiyi(category, page, sort) {
       post: "list",
       from: "mobile_videolib",
       is_unified_interface: 1,
-      version: "1.0.0",
+      version: "1.0.1",
       play_platform: "H5_QIYI"
     }
   );
@@ -1255,7 +1275,29 @@ async function getAllPlatformRank(params) {
 // ---------------------------------------------------------------- 详情
 
 // 榜单条目不提供播放直链：TMDB 条目走内置详情；
-// 平台链接条目返回 [] 表示沿用列表信息展示详情页。
+// 平台链接条目把列表信息还原为一个详情对象返回
+// （返回空数组在部分版本 App 会报错：
+//  "loadDetail list must contain at least one object entry"）。
 async function loadDetail(link) {
-  return [];
+  var raw = str(link);
+  var marker = "capy=";
+  var idx = raw.indexOf(marker);
+  if (idx >= 0) {
+    try {
+      var payload = JSON.parse(decodeURIComponent(raw.slice(idx + marker.length)));
+      if (payload && payload.title) {
+        return [payload];
+      }
+    } catch (e) {
+      console.error("loadDetail parse failed", e && e.message);
+    }
+  }
+  return [
+    {
+      id: raw || "detail",
+      title: "详情",
+      mediaType: "tv",
+      link: raw
+    }
+  ];
 }
