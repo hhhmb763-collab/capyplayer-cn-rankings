@@ -10,7 +10,7 @@ var WidgetMetadata = {
   title: "国内平台影视排行榜",
   description: "腾讯视频、爱奇艺、优酷、芒果TV、哔哩哔哩、豆瓣各类型热播榜，含全平台聚合榜",
   author: "奶龙",
-  version: "1.0.1",
+  version: "1.1.0",
   globalParams: [
     {
       name: "tmdbMatch",
@@ -22,256 +22,1848 @@ var WidgetMetadata = {
   ],
   modules: [
     {
-      id: "all_platform",
-      title: "全平台热播聚合榜",
-      description: "五大平台同类型榜单交错合并，去重后按名次排列",
-      type: "media_list",
-      functionName: "getAllPlatformRank",
-      cacheDuration: 10800,
-      timeoutSeconds: 60,
-      retryCount: 1,
-      params: [
+      "id": "all_platform_tv",
+      "title": "全平台热播聚合榜-电视剧",
+      "description": "五大平台同类型榜单交错合并，去重后按名次排列（电视剧）",
+      "type": "media_list",
+      "functionName": "getAllPlatformRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
         {
-          name: "category",
-          label: "类型",
-          type: "enum",
-          defaultValue: "tv",
-          enumOptions: [
-            { title: "电视剧", value: "tv"},
-            { title: "电影", value: "movie"},
-            { title: "综艺", value: "variety"},
-            { title: "动漫", value: "anime"},
-            { title: "纪录片", value: "documentary"}
-          ]
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv"
         },
-        { name: "page", label: "页码", type: "page"}
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
       ]
     },
     {
-      id: "tencent",
-      title: "腾讯视频热播榜",
-      description: "腾讯视频各频道「最热」排序",
-      type: "media_list",
-      functionName: "getTencentRank",
-      cacheDuration: 10800,
-      timeoutSeconds: 60,
-      retryCount: 1,
-      params: [
+      "id": "all_platform_movie",
+      "title": "全平台热播聚合榜-电影",
+      "description": "五大平台同类型榜单交错合并，去重后按名次排列（电影）",
+      "type": "media_list",
+      "functionName": "getAllPlatformRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
         {
-          name: "category",
-          label: "类型",
-          type: "enum",
-          defaultValue: "tv",
-          enumOptions: [
-            { title: "电视剧", value: "tv"},
-            { title: "电影", value: "movie"},
-            { title: "综艺", value: "variety"},
-            { title: "动漫", value: "anime"},
-            { title: "纪录片", value: "documentary"},
-            { title: "少儿", value: "kids"},
-            { title: "短剧", value: "short"}
-          ]
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "movie"
         },
-        { name: "page", label: "页码", type: "page"}
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
       ]
     },
     {
-      id: "iqiyi",
-      title: "爱奇艺热播榜",
-      description: "爱奇艺各频道热门排序",
-      type: "media_list",
-      functionName: "getIqiyiRank",
-      cacheDuration: 10800,
-      timeoutSeconds: 45,
-      retryCount: 1,
-      params: [
+      "id": "all_platform_variety",
+      "title": "全平台热播聚合榜-综艺",
+      "description": "五大平台同类型榜单交错合并，去重后按名次排列（综艺）",
+      "type": "media_list",
+      "functionName": "getAllPlatformRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
         {
-          name: "category",
-          label: "类型",
-          type: "enum",
-          defaultValue: "tv",
-          enumOptions: [
-            { title: "电视剧", value: "tv"},
-            { title: "电影", value: "movie"},
-            { title: "综艺", value: "variety"},
-            { title: "动漫", value: "anime"},
-            { title: "纪录片", value: "documentary"},
-            { title: "少儿", value: "kids"},
-            { title: "短剧·漫剧", value: "short"}
-          ]
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "variety"
         },
         {
-          name: "sort",
-          label: "排序",
-          type: "enum",
-          defaultValue: "hot",
-          enumOptions: [
-            { title: "热门", value: "hot"},
-            { title: "最新更新", value: "new"}
-          ]
-        },
-        { name: "page", label: "页码", type: "page"}
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
       ]
     },
     {
-      id: "youku",
-      title: "优酷热度榜",
-      description: "优酷片库热度排序（带官方 TOP 名次标记）",
-      type: "media_list",
-      functionName: "getYoukuRank",
-      cacheDuration: 10800,
-      timeoutSeconds: 60,
-      retryCount: 1,
-      params: [
+      "id": "all_platform_anime",
+      "title": "全平台热播聚合榜-动漫",
+      "description": "五大平台同类型榜单交错合并，去重后按名次排列（动漫）",
+      "type": "media_list",
+      "functionName": "getAllPlatformRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
         {
-          name: "category",
-          label: "类型",
-          type: "enum",
-          defaultValue: "tv",
-          enumOptions: [
-            { title: "电视剧", value: "tv"},
-            { title: "电影", value: "movie"},
-            { title: "综艺", value: "variety"},
-            { title: "动漫", value: "anime"},
-            { title: "纪录片", value: "documentary"},
-            { title: "少儿", value: "kids"},
-            { title: "人文", value: "culture"}
-          ]
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "anime"
         },
         {
-          name: "sort",
-          label: "排序",
-          type: "enum",
-          defaultValue: "hot",
-          enumOptions: [
-            { title: "热度最高", value: "hot"},
-            { title: "最多播放", value: "play"},
-            { title: "最新上线", value: "new"},
-            { title: "最好评", value: "score"}
-          ]
-        },
-        { name: "page", label: "页码", type: "page"}
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
       ]
     },
     {
-      id: "mango",
-      title: "芒果TV热播榜",
-      description: "芒果TV片库「最热」排序",
-      type: "media_list",
-      functionName: "getMangoRank",
-      cacheDuration: 10800,
-      timeoutSeconds: 45,
-      retryCount: 1,
-      params: [
+      "id": "all_platform_documentary",
+      "title": "全平台热播聚合榜-纪录片",
+      "description": "五大平台同类型榜单交错合并，去重后按名次排列（纪录片）",
+      "type": "media_list",
+      "functionName": "getAllPlatformRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
         {
-          name: "category",
-          label: "类型",
-          type: "enum",
-          defaultValue: "tv",
-          enumOptions: [
-            { title: "电视剧", value: "tv"},
-            { title: "综艺", value: "variety"},
-            { title: "电影", value: "movie"},
-            { title: "动漫", value: "anime"},
-            { title: "纪录片", value: "documentary"},
-            { title: "少儿", value: "kids"}
-          ]
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "documentary"
         },
         {
-          name: "sort",
-          label: "排序",
-          type: "enum",
-          defaultValue: "hot",
-          enumOptions: [
-            { title: "最热", value: "hot"},
-            { title: "最新", value: "new"},
-            { title: "知乎高分", value: "score"}
-          ]
-        },
-        { name: "page", label: "页码", type: "page"}
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
       ]
     },
     {
-      id: "bilibili",
-      title: "哔哩哔哩排行榜",
-      description: "B站官方 PGC 排行榜（三日榜 / 周榜）",
-      type: "media_list",
-      functionName: "getBilibiliRank",
-      cacheDuration: 10800,
-      timeoutSeconds: 45,
-      retryCount: 1,
-      params: [
+      "id": "tencent_tv",
+      "title": "腾讯视频热播榜-电视剧",
+      "description": "腾讯视频各频道「最热」排序（电视剧）",
+      "type": "media_list",
+      "functionName": "getTencentRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
         {
-          name: "category",
-          label: "类型",
-          type: "enum",
-          defaultValue: "bangumi",
-          enumOptions: [
-            { title: "番剧", value: "bangumi"},
-            { title: "国创", value: "guochuang"},
-            { title: "电影", value: "movie"},
-            { title: "电视剧", value: "tv"},
-            { title: "综艺", value: "variety"},
-            { title: "纪录片", value: "documentary"}
-          ]
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv"
         },
         {
-          name: "period",
-          label: "周期",
-          type: "enum",
-          defaultValue: "3",
-          enumOptions: [
-            { title: "三日榜", value: "3"},
-            { title: "周榜", value: "7"}
-          ]
-        },
-        { name: "page", label: "页码", type: "page"}
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
       ]
     },
     {
-      id: "douban",
-      title: "豆瓣热门榜",
-      description: "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）",
-      type: "media_list",
-      functionName: "getDoubanRank",
-      cacheDuration: 10800,
-      timeoutSeconds: 45,
-      retryCount: 1,
-      params: [
+      "id": "tencent_movie",
+      "title": "腾讯视频热播榜-电影",
+      "description": "腾讯视频各频道「最热」排序（电影）",
+      "type": "media_list",
+      "functionName": "getTencentRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
         {
-          name: "category",
-          label: "类型",
-          type: "enum",
-          defaultValue: "movie_hot",
-          enumOptions: [
-            { title: "电影 · 热门", value: "movie_hot"},
-            { title: "电影 · 豆瓣高分", value: "movie_top"},
-            { title: "电影 · 华语", value: "movie_cn"},
-            { title: "电视剧 · 热门", value: "tv_hot"},
-            { title: "电视剧 · 国产剧", value: "tv_cn"},
-            { title: "电视剧 · 美剧", value: "tv_us"},
-            { title: "电视剧 · 韩剧", value: "tv_kr"},
-            { title: "电视剧 · 日剧", value: "tv_jp"},
-            { title: "综艺", value: "variety"},
-            { title: "动漫 · 日本动画", value: "anime"},
-            { title: "纪录片", value: "documentary"}
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "movie"
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "tencent_variety",
+      "title": "腾讯视频热播榜-综艺",
+      "description": "腾讯视频各频道「最热」排序（综艺）",
+      "type": "media_list",
+      "functionName": "getTencentRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "variety"
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "tencent_anime",
+      "title": "腾讯视频热播榜-动漫",
+      "description": "腾讯视频各频道「最热」排序（动漫）",
+      "type": "media_list",
+      "functionName": "getTencentRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "anime"
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "tencent_documentary",
+      "title": "腾讯视频热播榜-纪录片",
+      "description": "腾讯视频各频道「最热」排序（纪录片）",
+      "type": "media_list",
+      "functionName": "getTencentRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "documentary"
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "tencent_kids",
+      "title": "腾讯视频热播榜-少儿",
+      "description": "腾讯视频各频道「最热」排序（少儿）",
+      "type": "media_list",
+      "functionName": "getTencentRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "kids"
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "tencent_short",
+      "title": "腾讯视频热播榜-短剧",
+      "description": "腾讯视频各频道「最热」排序（短剧）",
+      "type": "media_list",
+      "functionName": "getTencentRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "short"
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "iqiyi_tv",
+      "title": "爱奇艺热播榜-电视剧",
+      "description": "爱奇艺各频道热门排序（电视剧）",
+      "type": "media_list",
+      "functionName": "getIqiyiRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热门",
+              "value": "hot"
+            },
+            {
+              "title": "最新更新",
+              "value": "new"
+            }
           ]
         },
         {
-          name: "sort",
-          label: "排序",
-          type: "enum",
-          defaultValue: "recommend",
-          enumOptions: [
-            { title: "热门推荐", value: "recommend"},
-            { title: "最新", value: "time"},
-            { title: "评分最高", value: "rank"}
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "iqiyi_movie",
+      "title": "爱奇艺热播榜-电影",
+      "description": "爱奇艺各频道热门排序（电影）",
+      "type": "media_list",
+      "functionName": "getIqiyiRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "movie"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热门",
+              "value": "hot"
+            },
+            {
+              "title": "最新更新",
+              "value": "new"
+            }
           ]
         },
-        { name: "page", label: "页码", type: "page"}
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "iqiyi_variety",
+      "title": "爱奇艺热播榜-综艺",
+      "description": "爱奇艺各频道热门排序（综艺）",
+      "type": "media_list",
+      "functionName": "getIqiyiRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "variety"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热门",
+              "value": "hot"
+            },
+            {
+              "title": "最新更新",
+              "value": "new"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "iqiyi_anime",
+      "title": "爱奇艺热播榜-动漫",
+      "description": "爱奇艺各频道热门排序（动漫）",
+      "type": "media_list",
+      "functionName": "getIqiyiRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "anime"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热门",
+              "value": "hot"
+            },
+            {
+              "title": "最新更新",
+              "value": "new"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "iqiyi_documentary",
+      "title": "爱奇艺热播榜-纪录片",
+      "description": "爱奇艺各频道热门排序（纪录片）",
+      "type": "media_list",
+      "functionName": "getIqiyiRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "documentary"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热门",
+              "value": "hot"
+            },
+            {
+              "title": "最新更新",
+              "value": "new"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "iqiyi_kids",
+      "title": "爱奇艺热播榜-少儿",
+      "description": "爱奇艺各频道热门排序（少儿）",
+      "type": "media_list",
+      "functionName": "getIqiyiRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "kids"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热门",
+              "value": "hot"
+            },
+            {
+              "title": "最新更新",
+              "value": "new"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "iqiyi_short",
+      "title": "爱奇艺热播榜-短剧·漫剧",
+      "description": "爱奇艺各频道热门排序（短剧·漫剧）",
+      "type": "media_list",
+      "functionName": "getIqiyiRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "short"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热门",
+              "value": "hot"
+            },
+            {
+              "title": "最新更新",
+              "value": "new"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "youku_tv",
+      "title": "优酷热度榜-电视剧",
+      "description": "优酷片库热度排序（带官方 TOP 名次标记）（电视剧）",
+      "type": "media_list",
+      "functionName": "getYoukuRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热度最高",
+              "value": "hot"
+            },
+            {
+              "title": "最多播放",
+              "value": "play"
+            },
+            {
+              "title": "最新上线",
+              "value": "new"
+            },
+            {
+              "title": "最好评",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "youku_movie",
+      "title": "优酷热度榜-电影",
+      "description": "优酷片库热度排序（带官方 TOP 名次标记）（电影）",
+      "type": "media_list",
+      "functionName": "getYoukuRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "movie"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热度最高",
+              "value": "hot"
+            },
+            {
+              "title": "最多播放",
+              "value": "play"
+            },
+            {
+              "title": "最新上线",
+              "value": "new"
+            },
+            {
+              "title": "最好评",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "youku_variety",
+      "title": "优酷热度榜-综艺",
+      "description": "优酷片库热度排序（带官方 TOP 名次标记）（综艺）",
+      "type": "media_list",
+      "functionName": "getYoukuRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "variety"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热度最高",
+              "value": "hot"
+            },
+            {
+              "title": "最多播放",
+              "value": "play"
+            },
+            {
+              "title": "最新上线",
+              "value": "new"
+            },
+            {
+              "title": "最好评",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "youku_anime",
+      "title": "优酷热度榜-动漫",
+      "description": "优酷片库热度排序（带官方 TOP 名次标记）（动漫）",
+      "type": "media_list",
+      "functionName": "getYoukuRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "anime"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热度最高",
+              "value": "hot"
+            },
+            {
+              "title": "最多播放",
+              "value": "play"
+            },
+            {
+              "title": "最新上线",
+              "value": "new"
+            },
+            {
+              "title": "最好评",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "youku_documentary",
+      "title": "优酷热度榜-纪录片",
+      "description": "优酷片库热度排序（带官方 TOP 名次标记）（纪录片）",
+      "type": "media_list",
+      "functionName": "getYoukuRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "documentary"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热度最高",
+              "value": "hot"
+            },
+            {
+              "title": "最多播放",
+              "value": "play"
+            },
+            {
+              "title": "最新上线",
+              "value": "new"
+            },
+            {
+              "title": "最好评",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "youku_kids",
+      "title": "优酷热度榜-少儿",
+      "description": "优酷片库热度排序（带官方 TOP 名次标记）（少儿）",
+      "type": "media_list",
+      "functionName": "getYoukuRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "kids"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热度最高",
+              "value": "hot"
+            },
+            {
+              "title": "最多播放",
+              "value": "play"
+            },
+            {
+              "title": "最新上线",
+              "value": "new"
+            },
+            {
+              "title": "最好评",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "youku_culture",
+      "title": "优酷热度榜-人文",
+      "description": "优酷片库热度排序（带官方 TOP 名次标记）（人文）",
+      "type": "media_list",
+      "functionName": "getYoukuRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 60,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "culture"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "热度最高",
+              "value": "hot"
+            },
+            {
+              "title": "最多播放",
+              "value": "play"
+            },
+            {
+              "title": "最新上线",
+              "value": "new"
+            },
+            {
+              "title": "最好评",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "mango_tv",
+      "title": "芒果TV热播榜-电视剧",
+      "description": "芒果TV片库「最热」排序（电视剧）",
+      "type": "media_list",
+      "functionName": "getMangoRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "最热",
+              "value": "hot"
+            },
+            {
+              "title": "最新",
+              "value": "new"
+            },
+            {
+              "title": "知乎高分",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "mango_variety",
+      "title": "芒果TV热播榜-综艺",
+      "description": "芒果TV片库「最热」排序（综艺）",
+      "type": "media_list",
+      "functionName": "getMangoRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "variety"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "最热",
+              "value": "hot"
+            },
+            {
+              "title": "最新",
+              "value": "new"
+            },
+            {
+              "title": "知乎高分",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "mango_movie",
+      "title": "芒果TV热播榜-电影",
+      "description": "芒果TV片库「最热」排序（电影）",
+      "type": "media_list",
+      "functionName": "getMangoRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "movie"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "最热",
+              "value": "hot"
+            },
+            {
+              "title": "最新",
+              "value": "new"
+            },
+            {
+              "title": "知乎高分",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "mango_anime",
+      "title": "芒果TV热播榜-动漫",
+      "description": "芒果TV片库「最热」排序（动漫）",
+      "type": "media_list",
+      "functionName": "getMangoRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "anime"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "最热",
+              "value": "hot"
+            },
+            {
+              "title": "最新",
+              "value": "new"
+            },
+            {
+              "title": "知乎高分",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "mango_documentary",
+      "title": "芒果TV热播榜-纪录片",
+      "description": "芒果TV片库「最热」排序（纪录片）",
+      "type": "media_list",
+      "functionName": "getMangoRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "documentary"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "最热",
+              "value": "hot"
+            },
+            {
+              "title": "最新",
+              "value": "new"
+            },
+            {
+              "title": "知乎高分",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "mango_kids",
+      "title": "芒果TV热播榜-少儿",
+      "description": "芒果TV片库「最热」排序（少儿）",
+      "type": "media_list",
+      "functionName": "getMangoRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "kids"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "hot",
+          "enumOptions": [
+            {
+              "title": "最热",
+              "value": "hot"
+            },
+            {
+              "title": "最新",
+              "value": "new"
+            },
+            {
+              "title": "知乎高分",
+              "value": "score"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "bilibili_bangumi",
+      "title": "哔哩哔哩排行榜-番剧",
+      "description": "B站官方 PGC 排行榜（三日榜 / 周榜）（番剧）",
+      "type": "media_list",
+      "functionName": "getBilibiliRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "bangumi"
+        },
+        {
+          "name": "period",
+          "label": "周期",
+          "type": "enum",
+          "defaultValue": "3",
+          "enumOptions": [
+            {
+              "title": "三日榜",
+              "value": "3"
+            },
+            {
+              "title": "周榜",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "bilibili_guochuang",
+      "title": "哔哩哔哩排行榜-国创",
+      "description": "B站官方 PGC 排行榜（三日榜 / 周榜）（国创）",
+      "type": "media_list",
+      "functionName": "getBilibiliRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "guochuang"
+        },
+        {
+          "name": "period",
+          "label": "周期",
+          "type": "enum",
+          "defaultValue": "3",
+          "enumOptions": [
+            {
+              "title": "三日榜",
+              "value": "3"
+            },
+            {
+              "title": "周榜",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "bilibili_movie",
+      "title": "哔哩哔哩排行榜-电影",
+      "description": "B站官方 PGC 排行榜（三日榜 / 周榜）（电影）",
+      "type": "media_list",
+      "functionName": "getBilibiliRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "movie"
+        },
+        {
+          "name": "period",
+          "label": "周期",
+          "type": "enum",
+          "defaultValue": "3",
+          "enumOptions": [
+            {
+              "title": "三日榜",
+              "value": "3"
+            },
+            {
+              "title": "周榜",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "bilibili_tv",
+      "title": "哔哩哔哩排行榜-电视剧",
+      "description": "B站官方 PGC 排行榜（三日榜 / 周榜）（电视剧）",
+      "type": "media_list",
+      "functionName": "getBilibiliRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv"
+        },
+        {
+          "name": "period",
+          "label": "周期",
+          "type": "enum",
+          "defaultValue": "3",
+          "enumOptions": [
+            {
+              "title": "三日榜",
+              "value": "3"
+            },
+            {
+              "title": "周榜",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "bilibili_variety",
+      "title": "哔哩哔哩排行榜-综艺",
+      "description": "B站官方 PGC 排行榜（三日榜 / 周榜）（综艺）",
+      "type": "media_list",
+      "functionName": "getBilibiliRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "variety"
+        },
+        {
+          "name": "period",
+          "label": "周期",
+          "type": "enum",
+          "defaultValue": "3",
+          "enumOptions": [
+            {
+              "title": "三日榜",
+              "value": "3"
+            },
+            {
+              "title": "周榜",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "bilibili_documentary",
+      "title": "哔哩哔哩排行榜-纪录片",
+      "description": "B站官方 PGC 排行榜（三日榜 / 周榜）（纪录片）",
+      "type": "media_list",
+      "functionName": "getBilibiliRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "documentary"
+        },
+        {
+          "name": "period",
+          "label": "周期",
+          "type": "enum",
+          "defaultValue": "3",
+          "enumOptions": [
+            {
+              "title": "三日榜",
+              "value": "3"
+            },
+            {
+              "title": "周榜",
+              "value": "7"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_movie_hot",
+      "title": "豆瓣热门榜-热门电影",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（热门电影）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "movie_hot"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_movie_top",
+      "title": "豆瓣热门榜-豆瓣高分",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（豆瓣高分）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "movie_top"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_movie_cn",
+      "title": "豆瓣热门榜-华语电影",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（华语电影）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "movie_cn"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_tv_hot",
+      "title": "豆瓣热门榜-热门电视剧",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（热门电视剧）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv_hot"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_tv_cn",
+      "title": "豆瓣热门榜-国产剧",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（国产剧）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv_cn"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_tv_us",
+      "title": "豆瓣热门榜-美剧",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（美剧）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv_us"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_tv_kr",
+      "title": "豆瓣热门榜-韩剧",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（韩剧）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv_kr"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_tv_jp",
+      "title": "豆瓣热门榜-日剧",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（日剧）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "tv_jp"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_variety",
+      "title": "豆瓣热门榜-综艺",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（综艺）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "variety"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_anime",
+      "title": "豆瓣热门榜-日本动画",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（日本动画）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "anime"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
+      ]
+    },
+    {
+      "id": "douban_documentary",
+      "title": "豆瓣热门榜-纪录片",
+      "description": "豆瓣电影/电视剧热门、综艺、动漫、纪录片等榜单（带豆瓣评分）（纪录片）",
+      "type": "media_list",
+      "functionName": "getDoubanRank",
+      "cacheDuration": 10800,
+      "timeoutSeconds": 45,
+      "retryCount": 1,
+      "params": [
+        {
+          "name": "category",
+          "label": "类型",
+          "type": "constant",
+          "defaultValue": "documentary"
+        },
+        {
+          "name": "sort",
+          "label": "排序",
+          "type": "enum",
+          "defaultValue": "recommend",
+          "enumOptions": [
+            {
+              "title": "热门推荐",
+              "value": "recommend"
+            },
+            {
+              "title": "最新",
+              "value": "time"
+            },
+            {
+              "title": "评分最高",
+              "value": "rank"
+            }
+          ]
+        },
+        {
+          "name": "page",
+          "label": "页码",
+          "type": "page"
+        }
       ]
     }
-
   ]
 };
 
