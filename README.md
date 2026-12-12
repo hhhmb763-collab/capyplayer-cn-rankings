@@ -24,5 +24,8 @@
 
 ## 安装
 
-把 `cn-streaming-rankings.js` 放到可公开访问的 URL（GitHub Raw / Gist 等），
-在 CapyPlayer「组件」页点 `+` 粘贴 URL，预览后安装。
+在 CapyPlayer「组件」页点 `+`，粘贴下面任意一条链接，预览后安装：
+
+- 加速源（推荐，实时同步）：https://gh-proxy.com/https://raw.githubusercontent.com/hhhmb763-collab/capyplayer-cn-rankings/main/cn-streaming-rankings.js
+- 加速源（jsDelivr，更新有缓存延迟）：https://cdn.jsdelivr.net/gh/hhhmb763-collab/capyplayer-cn-rankings@main/cn-streaming-rankings.js
+- GitHub 原始链接：https://raw.githubusercontent.com/hhhmb763-collab/capyplayer-cn-rankings/main/cn-streaming-rankings.js
