@@ -10,7 +10,7 @@ var WidgetMetadata = {
   title: "国内平台影视排行榜",
   description: "腾讯视频、爱奇艺、优酷、芒果TV、哔哩哔哩、豆瓣各类型热播榜，含全平台聚合榜",
   author: "奶龙",
-  version: "1.1.1",
+  version: "1.2.0",
   globalParams: [
     {
       name: "tmdbMatch",
@@ -18,6 +18,20 @@ var WidgetMetadata = {
       description: "关闭后只显示平台原始海报，加载更快",
       type: "boolean",
       defaultValue: true
+    },
+    {
+      name: "tmdbBaseUrl",
+      label: "TMDB 加速地址",
+      description: "留空走 App 内置 TMDB；填反代地址可加速匹配，失败自动回退",
+      type: "string",
+      defaultValue: "https://tmdb.700370.xyz/3"
+    },
+    {
+      name: "tmdbImgBase",
+      label: "TMDB 图片加速地址",
+      description: "留空走 image.tmdb.org 原图域名",
+      type: "string",
+      defaultValue: "https://tmdb-img.700370.xyz/t/p"
     }
   ],
   modules: [
@@ -1997,7 +2011,7 @@ async function finalize(items, params) {
   ? true
   : params.tmdbMatch!== false && params.tmdbMatch!== "false";
   if (doMatch && typeof Widget!== "undefined" && Widget.tmdb) {
-    await matchTmdbBatch(list);
+    await matchTmdbBatch(list, params);
   }
 
   return list.map(function (it) {
@@ -2055,13 +2069,13 @@ function storageSet(key, value) {
   } catch (e) {}
 }
 
-async function matchTmdbBatch(list) {
+async function matchTmdbBatch(list, params) {
   var batchSize = 5;
   for (var i = 0; i < list.length; i += batchSize) {
     var batch = list.slice(i, i + batchSize);
     await Promise.all(
       batch.map(function (it) {
-          return matchTmdbOne(it).catch(function (e) {
+          return matchTmdbOne(it, params).catch(function (e) {
               console.warn("tmdb match failed", it.title, e && e.message);
             });
         })
@@ -2069,10 +2083,10 @@ async function matchTmdbBatch(list) {
   }
 }
 
-async function matchTmdbOne(it) {
+async function matchTmdbOne(it, params) {
   var query = searchTitleOf(it.title);
   if (!query) return;
-  var cacheKey = "tmdb:v1:" + it.mediaType + ":" + normTitle(query);
+  var cacheKey = "tmdb:v2:" + it.mediaType + ":" + normTitle(query);
   var cached = storageGet(cacheKey);
   if (cached) {
     try {
@@ -2086,8 +2100,8 @@ async function matchTmdbOne(it) {
     } catch (e) {}
   }
 
-  var found = await searchTmdb(it, query, true);
-  if (!found && it.year) found = await searchTmdb(it, query, false);
+  var found = await searchTmdb(it, query, true, params);
+  if (!found && it.year) found = await searchTmdb(it, query, false, params);
   if (found) {
     found.t = Date.now();
     it.tmdb = found;
@@ -2097,16 +2111,33 @@ async function matchTmdbOne(it) {
   }
 }
 
-async function searchTmdb(it, query, withYear) {
-  var params = { query: query, language: "zh-CN", page: 1};
+function imgBaseOf(params) {
+  var base = params && params.tmdbImgBase ? str(params.tmdbImgBase) : "";
+  if (!base) return "https://image.tmdb.org/t/p";
+  return base.replace(/\/+$/, "");
+}
+
+async function searchTmdb(it, query, withYear, params) {
+  var queryParams = { query: query, language: "zh-CN", page: 1};
   if (withYear && it.year) {
-    if (it.mediaType === "movie") params.year = it.year;
-    else params.first_air_date_year = it.year;
+    if (it.mediaType === "movie") queryParams.year = it.year;
+    else queryParams.first_air_date_year = it.year;
   }
-  var data = await Widget.tmdb.get(
-    it.mediaType === "movie"? "/search/movie": "/search/tv",
-    { params: params}
-  );
+  var path = it.mediaType === "movie" ? "/search/movie" : "/search/tv";
+  var data = null;
+  var baseUrl = params && params.tmdbBaseUrl ? str(params.tmdbBaseUrl) : "";
+  if (baseUrl) {
+    try {
+      data = await Widget.tmdb.get(path, { params: queryParams, baseUrl: baseUrl });
+      if (data && data.success === false) data = null;
+    } catch (e) {
+      console.warn("tmdb proxy failed, fallback", e && e.message);
+      data = null;
+    }
+  }
+  if (!data) {
+    data = await Widget.tmdb.get(path, { params: queryParams });
+  }
   var results = ensureArray(data && data.results);
   if (!results.length) return null;
 
@@ -2140,10 +2171,10 @@ async function searchTmdb(it, query, withYear) {
         best = {
           id: r.id,
           poster: r.poster_path
-          ? "https://image.tmdb.org/t/p/w500" + r.poster_path
+          ? imgBaseOf(params) + "/w500" + r.poster_path
           : "",
           backdrop: r.backdrop_path
-          ? "https://image.tmdb.org/t/p/w780" + r.backdrop_path
+          ? imgBaseOf(params) + "/w780" + r.backdrop_path
           : "",
           rating: typeof r.vote_average === "number"? r.vote_average: null,
           year: year || null,
